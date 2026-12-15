@@ -48,7 +48,7 @@ public class GeneticOperators {
   public static Function<BitString, Mutation<BitString>> bsFlipMutation(
       @Param(value = "pMutRate", dD = 1d) double pMutRate
   ) {
-    return eBs -> new BitStringFlipMutation(pMutRate * (double) eBs.size());
+    return eBs -> new BitStringFlipMutation(pMutRate / (double) eBs.size());
   }
 
 
@@ -105,7 +105,7 @@ public class GeneticOperators {
   public static Function<IntString, Mutation<IntString>> isFlipMutation(
       @Param(value = "pMutRate", dD = 1d) double pMutRate
   ) {
-    return eIs -> new IntStringFlipMutation(pMutRate * (double) eIs.size());
+    return eIs -> new IntStringFlipMutation(pMutRate / (double) eIs.size());
   }
 
   @Cacheable
